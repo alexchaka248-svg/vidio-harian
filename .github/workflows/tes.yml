@@ -15,10 +15,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Buat proyek
         run: npx hyperframes init demo --non-interactive --example blank
-      - name: Salin foto
+      - name: Salin tokoh
         run: |
           mkdir -p demo/assets
-          cp file_0000000026a88211acdff14fe3b0bc16.png demo/assets/foto.png
+          cp tokoh2.png demo/assets/tokoh.png
       - name: Isi template dengan 3 kutipan hari ini
         run: |
           python3 - <<'EOF'

@@ -13,12 +13,24 @@ jobs:
           node-version: 22
       - name: Pasang FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Buat proyek contoh
+      - name: Buat proyek
         run: npx hyperframes init demo --non-interactive --example blank
+      - name: Isi template dengan topik hari ini
+        run: |
+          python3 - <<'EOF'
+          import json, html, datetime
+          topik = json.load(open("Topik.json", encoding="utf-8"))
+          hari = datetime.date.today().timetuple().tm_yday
+          judul = topik[hari % len(topik)]
+          t = open("template.html", encoding="utf-8").read()
+          t = t.replace("__TOPIK__", html.escape(judul))
+          open("demo/index.html", "w", encoding="utf-8").write(t)
+          print("Topik hari ini:", judul)
+          EOF
       - name: Render video
-        run: cd demo && npx hyperframes render --output ../tes.mp4
+        run: cd demo && npx hyperframes render --output ../video.mp4
       - name: Simpan hasil
         uses: actions/upload-artifact@v4
         with:
-          name: video-tes
-          path: tes.mp4
+          name: video-hari-ini
+          path: video.mp4

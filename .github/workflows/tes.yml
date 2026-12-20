@@ -19,17 +19,18 @@ jobs:
         run: |
           mkdir -p demo/assets
           cp file_0000000026a88211acdff14fe3b0bc16.png demo/assets/foto.png
-      - name: Isi template dengan topik hari ini
+      - name: Isi template dengan 3 kutipan hari ini
         run: |
           python3 - <<'EOF'
           import json, html, datetime
           topik = json.load(open("Topik.json", encoding="utf-8"))
           hari = datetime.date.today().timetuple().tm_yday
-          judul = topik[hari % len(topik)]
           t = open("template.html", encoding="utf-8").read()
-          t = t.replace("__TOPIK__", html.escape(judul))
+          for k in range(3):
+              judul = topik[(hari * 3 + k) % len(topik)]
+              t = t.replace("__TOPIK%d__" % (k + 1), html.escape(judul))
+              print("Kutipan", k + 1, ":", judul)
           open("demo/index.html", "w", encoding="utf-8").write(t)
-          print("Topik hari ini:", judul)
           EOF
       - name: Render video
         run: cd demo && npx hyperframes render --output ../video.mp4

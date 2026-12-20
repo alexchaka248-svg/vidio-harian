@@ -5,58 +5,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=block" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
-  html, body { margin: 0; background: #000; }
+  html, body { margin: 0; background: #0b3d2e; }
   #root {
     position: relative;
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #000;
+    background: linear-gradient(170deg, #0b3d2e, #1b7a62);
   }
-  #foto {
+  #tokoh {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 1080px;
-    height: 1920px;
-    object-fit: cover;
-  }
-  #gelap {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 1080px;
-    height: 1000px;
-    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+    left: 160px;
+    bottom: 60px;
+    width: 760px;
+    height: 1140px;
+    transform-origin: 50% 100%;
   }
   .kutipan {
     position: absolute;
     left: 80px;
     right: 80px;
-    bottom: 300px;
+    top: 190px;
     margin: 0;
     text-align: center;
     color: #ffffff;
     font-family: 'Playfair Display', serif;
-    font-size: 72px;
+    font-size: 68px;
     font-weight: 700;
     line-height: 1.35;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.7);
+    text-shadow: 0 4px 24px rgba(0,0,0,0.5);
   }
   .kata { display: inline-block; white-space: nowrap; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
-  <img id="foto" class="clip" data-start="0" data-duration="18" data-track-index="0" src="assets/foto.png">
-  <div id="gelap"></div>
+  <img id="tokoh" class="clip" data-start="0" data-duration="18" data-track-index="0" src="assets/tokoh.png">
   <h1 id="k1" class="clip kutipan" data-start="0" data-duration="6" data-track-index="1">__TOPIK1__</h1>
   <h1 id="k2" class="clip kutipan" data-start="6" data-duration="6" data-track-index="2">__TOPIK2__</h1>
   <h1 id="k3" class="clip kutipan" data-start="12" data-duration="6" data-track-index="3">__TOPIK3__</h1>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo("#foto", { scale: 1 }, { scale: 1.35, duration: 18, ease: "none" }, 0);
+
+  tl.fromTo("#tokoh", { y: 240, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power2.out" }, 0);
+  tl.fromTo("#tokoh", { rotation: -3 }, { rotation: 3, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 11 }, 1);
+  tl.fromTo("#tokoh", { yPercent: 0 }, { yPercent: -1.5, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 21 }, 1);
 
   ["k1", "k2", "k3"].forEach(function (id, i) {
     const el = document.getElementById(id);

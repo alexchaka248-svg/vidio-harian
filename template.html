@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=block" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
   html, body { margin: 0; background: #000; }
@@ -11,7 +12,6 @@
     height: 1920px;
     overflow: hidden;
     background: #000;
-    font-family: sans-serif;
   }
   #foto {
     position: absolute;
@@ -26,33 +26,63 @@
     left: 0;
     bottom: 0;
     width: 1080px;
-    height: 900px;
-    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+    height: 1000px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
   }
-  #judul {
+  .kutipan {
     position: absolute;
-    left: 70px;
-    right: 70px;
-    bottom: 260px;
+    left: 80px;
+    right: 80px;
+    bottom: 300px;
     margin: 0;
     text-align: center;
     color: #ffffff;
-    font-size: 88px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.7);
   }
+  .kata { display: inline-block; white-space: nowrap; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
-  <img id="foto" class="clip" data-start="0" data-duration="8" data-track-index="0" src="assets/foto.png">
+<div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+  <img id="foto" class="clip" data-start="0" data-duration="18" data-track-index="0" src="assets/foto.png">
   <div id="gelap"></div>
-  <h1 id="judul" class="clip" data-start="0" data-duration="8" data-track-index="1">__TOPIK__</h1>
+  <h1 id="k1" class="clip kutipan" data-start="0" data-duration="6" data-track-index="1">__TOPIK1__</h1>
+  <h1 id="k2" class="clip kutipan" data-start="6" data-duration="6" data-track-index="2">__TOPIK2__</h1>
+  <h1 id="k3" class="clip kutipan" data-start="12" data-duration="6" data-track-index="3">__TOPIK3__</h1>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo("#foto", { scale: 1 }, { scale: 1.12, duration: 8, ease: "none" }, 0);
-  tl.from("#judul", { opacity: 0, y: 80, duration: 1 }, 0.3);
+  tl.fromTo("#foto", { scale: 1 }, { scale: 1.35, duration: 18, ease: "none" }, 0);
+
+  ["k1", "k2", "k3"].forEach(function (id, i) {
+    const el = document.getElementById(id);
+    const teks = el.textContent.trim();
+    el.textContent = "";
+    const huruf = [];
+    const kataKata = teks.split(" ");
+    kataKata.forEach(function (kata, j) {
+      const w = document.createElement("span");
+      w.className = "kata";
+      kata.split("").forEach(function (c) {
+        const s = document.createElement("span");
+        s.textContent = c;
+        s.style.opacity = 0;
+        w.appendChild(s);
+        huruf.push(s);
+      });
+      el.appendChild(w);
+      if (j < kataKata.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    const mulai = i * 6;
+    const jeda = Math.min(0.05, 3.6 / huruf.length);
+    tl.to(huruf, { opacity: 1, duration: 0.01, stagger: jeda }, mulai + 0.3);
+    tl.to(el, { opacity: 0, duration: 0.5 }, mulai + 5.4);
+  });
+
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
 </script>
